@@ -7,6 +7,7 @@ FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
 PROJECT_SOURCES = project.v \
+                  cpu_ctrl.sv \
                   datapath.sv \
                   ctrl_unit.sv \
                   alu.sv \
@@ -50,6 +51,9 @@ COMPILE_ARGS 		+= -g2012
 # Include the testbench sources:
 VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb
+
+# isa.py (assembler + golden model) lives next to test.py
+export PYTHONPATH := $(PWD):$(PYTHONPATH)
 
 # List test modules to run, separated by commas and without the .py suffix:
 COCOTB_TEST_MODULES = test
