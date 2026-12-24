@@ -307,6 +307,21 @@ no arbitration: select by mode.
 That is about 3.4–4.2k µm² of flip-flops. Adding logic brings the estimate to
 about 7–8k µm² of the ~18k µm² tile, which still leaves room to grow imem to 16.
 
+## Implementation map
+
+| File | Contents |
+|---|---|
+| `src/project.v` | `tt_um_nleobandung_cpu8` top level: pins, SPI slave, control FSM, datapath |
+| `src/cpu_ctrl.sv` | Load/exec mode FSM + SPI command parser |
+| `src/datapath.sv` | Single-cycle datapath, Z/C flags, branch condition, dmem write-port mux |
+| `src/ctrl_unit.sv` | Instruction decode |
+| `src/alu.sv` | ALU (one shared adder for ADD/SUB/ADDI) |
+| `src/rf.sv`, `src/imem.sv`, `src/dmem.sv`, `src/pc.sv` | State elements |
+| `src/spi_*.sv` | SPI slave (from the course skeleton, unchanged) |
+| `test/isa.py` | Assembler, disassembler, golden model, random program generator |
+| `test/unit/` | Per-module cocotb tests |
+| `test/test.py` | Full-chip tests over SPI only (also run on the gate-level netlist) |
+
 ## Open questions for the team
 
 1. **Imem size: 8 or 16?** The encoding already supports 16, at about +64 FFs.
