@@ -1,15 +1,30 @@
-// eventually, you'll need to append to this some way of writing instruction memory via spi slave; 
-// for now, you can use initial begin to load instructions in at the start of execution.
+// instruction memory, written over SPI
+// resets to 0x00 (HALT) so empty slots stop the cpu
 module imem #(
-    parameter IMEM_SIZE = 4
+    parameter int IMEM_SIZE = 8,
+    localparam int AW = $clog2(IMEM_SIZE)
 )(
-    input logic [$clog2(IMEM_SIZE)-1:0] pc,
-    output logic [7:0] instruction
+    input  logic          clk,
+    input  logic          rst_n,
+
+    input  logic [AW-1:0] pc,
+    output logic [7:0]    instruction,
+
+    input  logic          we,
+    input  logic [AW-1:0] waddr,
+    input  logic [7:0]    wdata
 );
 
-    // 4-deep array of 8-bit instructions
-    logic [7:0] imem_reg [0:IMEM_SIZE-1];
+    logic [IMEM_SIZE-1:0][7:0] mem;
 
-    // todo: sample instruction memory with pc
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            mem <= '0;
+        end else if (we) begin
+            mem[waddr] <= wdata;
+        end
+    end
+
+    assign instruction = mem[pc];
 
 endmodule

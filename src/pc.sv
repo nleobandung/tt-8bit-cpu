@@ -1,16 +1,31 @@
-// increment pc every clock cycle, changing which instruction is executed; if you support branch, take that pc instead on branch_taken
+// program counter
+// overflow = last slot and not branching, pc holds and the cpu halts
 module pc #(
-    parameter IMEM_SIZE = 4
+    parameter int IMEM_SIZE = 8,
+    localparam int AW = $clog2(IMEM_SIZE)
 )(
-    input logic clk,
-    input logic rst_n,
+    input  logic          clk,
+    input  logic          rst_n,
+    input  logic          clear,
+    input  logic          en,
 
-    input logic branch_taken,
-    input logic [$clog2(IMEM_SIZE)-1:0] branch_pc,
+    input  logic          branch_taken,
+    input  logic [AW-1:0] branch_pc,
 
-    output logic [$clog2(IMEM_SIZE)-1:0] pc_out
+    output logic [AW-1:0] pc_out,
+    output logic          overflow
 );
 
-    // todo: generate sequential logic to increment pc every cycle
+    assign overflow = ~branch_taken & (pc_out == AW'(IMEM_SIZE - 1));
+
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            pc_out <= '0;
+        end else if (clear) begin
+            pc_out <= '0;
+        end else if (en & ~overflow) begin
+            pc_out <= branch_taken ? branch_pc : pc_out + 1'b1;
+        end
+    end
 
 endmodule
