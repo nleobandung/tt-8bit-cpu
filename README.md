@@ -197,11 +197,19 @@ at a 50 MHz target clock (20 ns period).
 - **Hold buffers:** `91` hold buffers were inserted across short register-to-register paths (worst clock skew `-0.477 ns` at `max_ss_100C_1v60`, `-0.337 ns` at `min_ff_n40C_1v95`).
 
 ### Layout (ALU and instruction memory)
+(overview and net-tree highlights)
 
-Highlighted in the Tiny Tapeout 3D/GDS viewer (`u_cpu.u_alu` and
-`u_cpu.u_imem`):
+The Tiny Tapeout 3D/GDS viewer exports flattened net-tree IDs (such as
+`5602`, `3004`, and `3326`) rather than Verilog module hierarchy paths
+(`u_cpu.u_alu`, `u_cpu.u_imem`), so the captures below document the full
+die alongside three high-area routed signal trees:
 
-![Layout with ALU and instruction memory highlighted](docs/layout_highlight.png)
+| View | Capture |
+|---|---|
+| Full tile overview | ![Full die layout overview](docs/overview.png) |
+| Tree `5602` highlight | ![Layout with Tree 5602 highlighted](docs/5602.png) |
+| Tree `3004` highlight | ![Layout with Tree 3004 highlighted](docs/3004.png) |
+| Tree `3326` highlight | ![Layout with Tree 3326 highlighted](docs/3326.png) |
 
 
 ## Resources
