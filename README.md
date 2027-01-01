@@ -173,19 +173,29 @@ python ../isa.py prog.s  # assemble + simulate a program
 
 ## Physical design (PnR & STA)
 
-From the LibreLane run in the `gds` GitHub Action, 50 MHz target (20 ns).
+Hardened on Sky130A (`sky130_fd_sc_hd`) for a single 1×1 Tiny Tapeout tile
+(17,954.7 µm² die / 16,493.3 µm² core) via the LibreLane `gds` GitHub Action
+at a 50 MHz target clock (20 ns period).
 
 | Metric | Value |
 |---|---|
-| Utilization / cell area | _TODO from gds run_ |
-| Flip-flops | 171 (local yosys) |
-| WNS setup (worst corner) | _TODO_ |
-| WNS hold (worst corner) | _TODO_ |
-| TNS | _TODO_ |
-| Failing endpoints (FEPs) | _TODO_ |
-| Max frequency = 1 / (20 ns − WNS) | _TODO_ |
-| Hold buffers inserted / where | _TODO_ |
-| Power (total) | _TODO_ |
+| Utilization / std-cell area | 82.8% / 13,656.8 µm² (core 16,493.3 µm²) |
+| Standard cells / flip-flops | 1,554 cells / 171 FFs |
+| Worst hold slack (FF corner) | 0.117 ns (`min_ff_n40C_1v95`) |
+| Setup WNS / TNS | 0 ns / 0 ns (all corners) |
+| Hold WNS / TNS / violations | 0 ns / 0 ns / 0 (all corners) |
+| Max frequency = 1 / (20 ns − worst setup slack) | _TODO from SS `max.rpt`_ (≥ 50 MHz target met) |
+| Hold buffers inserted | 91 (`timing_repair_buffer`: 1,641.57 µm²) |
+| Power (total / internal / switching / leakage) | 1.28 mW (0.940 mW / 0.335 mW / 0.015 µW) |
+| Violations (overall / antenna / cap / fanout / slew) | 0 / 0 / 0 / 1 / 337 (slew in SS corner only) |
+
+### Layout (ALU and instruction memory)
+
+Highlighted in the Tiny Tapeout 3D/GDS viewer (`u_cpu.u_alu` and
+`u_cpu.u_imem`):
+
+![Layout with ALU and instruction memory highlighted](docs/layout_highlight.png)
+
 
 ## Resources
 
