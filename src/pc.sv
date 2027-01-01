@@ -24,7 +24,7 @@ module pc #(
         end else if (clear) begin
             pc_out <= '0;
         end else if (en & ~overflow) begin
-            pc_out <= branch_taken ? branch_pc : pc_out + 1'b1;
+            pc_out <= branch_taken ? branch_pc : pc_out + AW'(1);
         end
     end
 
