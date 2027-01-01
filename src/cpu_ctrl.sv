@@ -98,7 +98,7 @@ module cpu_ctrl #(
                             default: ;
                         endcase
                     end
-                    S_WRITE_I, S_WRITE_D, S_READ: ptr <= ptr + 1'b1;
+                    S_WRITE_I, S_WRITE_D, S_READ: ptr <= ptr + PW'(1);
                     default: ;
                 endcase
             end
