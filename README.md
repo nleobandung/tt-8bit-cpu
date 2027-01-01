@@ -181,13 +181,20 @@ at a 50 MHz target clock (20 ns period).
 |---|---|
 | Utilization / std-cell area | 82.8% / 13,656.8 µm² (core 16,493.3 µm²) |
 | Standard cells / flip-flops | 1,554 cells / 171 FFs |
+| Worst setup slack (SS corner) | 8.435 ns (`max_ss_100C_1v60`) |
 | Worst hold slack (FF corner) | 0.117 ns (`min_ff_n40C_1v95`) |
 | Setup WNS / TNS | 0 ns / 0 ns (all corners) |
 | Hold WNS / TNS / violations | 0 ns / 0 ns / 0 (all corners) |
-| Max frequency = 1 / (20 ns − worst setup slack) | _TODO from SS `max.rpt`_ (≥ 50 MHz target met) |
+| Max frequency = 1 / (20 ns − worst setup slack) | ~86.5 MHz (≥ 50 MHz target met) |
 | Hold buffers inserted | 91 (`timing_repair_buffer`: 1,641.57 µm²) |
 | Power (total / internal / switching / leakage) | 1.28 mW (0.940 mW / 0.335 mW / 0.015 µW) |
 | Violations (overall / antenna / cap / fanout / slew) | 0 / 0 / 0 / 1 / 337 (slew in SS corner only) |
+
+### Timing & layout notes
+
+- **Critical path:** `_1850_` → `_1829_` in `max_ss_100C_1v60` (`8.435 ns` slack, `0` setup/hold violations across all corners).
+- **DRC caveats:** Overall `design__violations` is `0`, though OpenSTA/OpenRCX reports `1` max-fanout violation and `337` max-slew violations in the SS corner.
+- **Hold buffers:** `91` hold buffers were inserted across short register-to-register paths (worst clock skew `-0.477 ns` at `max_ss_100C_1v60`, `-0.337 ns` at `min_ff_n40C_1v95`).
 
 ### Layout (ALU and instruction memory)
 
